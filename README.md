@@ -1,5 +1,7 @@
 # Mariathetenniscoach
 
+**Open the calendar:** https://kylesaltersanders-oss.github.io/Mariathetenniscoach/
+
 An advent calendar laid out on a tennis court. Each door holds the next step towards a tennis coaching qualification.
 
 - Change doors, dates, tasks and links in `doors.js`.
