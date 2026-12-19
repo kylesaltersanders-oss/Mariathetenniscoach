@@ -36,7 +36,8 @@
     Object.entries({ l: (X[x0] + g) / 32.8, w: (X[x1] - X[x0] - 2 * g) / 32.8, t: (Y[y0] + g) / 14, h: (Y[y1] - Y[y0] - 2 * g) / 14 }).forEach(([k, v]) => b.style.setProperty("--" + k, v));
     const inside = el("span", "inside"), leaf = el("span", "leaf");
     inside.append(el("b", "", d.name), el("span", "balls"));
-    leaf.append(el("span", "num", String(i + 1)), el("span", "when"));
+    const foot = el("span", "foot"); foot.append(el("span", "when"), el("span", "balls"));
+    leaf.append(el("span", "num", String(i + 1)), foot);
     b.append(inside, leaf);
     b.addEventListener("click", () => press(i));
     court.append(b);
@@ -96,15 +97,16 @@
     });
   }
 
+  let openDoor = -1, busy = false, ticked = false;
   function draw() {
     piles();
     DOORS.forEach((d, i) => {
-      const b = buttons[i], open = state.opened.includes(i) && unlocked(d), ready = unlocked(d) && !open;
+      const b = buttons[i], open = i === openDoor, seen = state.opened.includes(i) && unlocked(d), ready = unlocked(d) && !seen;
       const n = d.tasks.filter((t) => isDone(t.id)).length;
-      b.classList.toggle("open", open); b.classList.toggle("ready", ready);
-      b.querySelector(".when").textContent = ready ? "Open me" : "Opens " + brief(d.opens);
-      b.querySelector(".balls").replaceChildren(...d.tasks.map((t) => el("span", "ball" + (isDone(t.id) ? " in" : ""))));
-      b.setAttribute("aria-label", open ? `Door ${i + 1}, ${d.name}, ${n} of ${d.tasks.length} done` : ready ? `Door ${i + 1}, ready to open` : `Door ${i + 1}, opens ${nice(d.opens)}`);
+      b.classList.toggle("open", open); b.classList.toggle("ready", ready); b.classList.toggle("seen", seen);
+      b.querySelector(".when").textContent = ready ? "Open me" : seen ? d.name : "Opens " + brief(d.opens);
+      b.querySelectorAll(".balls").forEach((s) => s.replaceChildren(...d.tasks.map((t) => el("span", "ball" + (isDone(t.id) ? " in" : "")))));
+      b.setAttribute("aria-label", seen ? `Door ${i + 1}, ${d.name}, ${n} of ${d.tasks.length} done` : ready ? `Door ${i + 1}, ready to open` : `Door ${i + 1}, opens ${nice(d.opens)}`);
     });
     const first = DOORS[0], left = first.tasks.filter((t) => !isDone(t.id)).length;
     const days = Math.ceil((day("2027-01-01") - new Date()) / 864e5);
@@ -114,7 +116,9 @@
       : `${left} ${left === 1 ? "thing" : "things"} left behind door 1`;
   }
 
-  function press(i) {
+  // Opening a door sends the ball to Kyle. Closing it shuts the door and he hits it back.
+  async function press(i) {
+    if (busy) return;
     const d = DOORS[i], b = buttons[i];
     if (!unlocked(d)) {
       b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge");
@@ -122,9 +126,12 @@
       return;
     }
     $("#say").textContent = "";
-    const firstTime = !state.opened.includes(i);
-    if (firstTime) { state.opened.push(i); save(); draw(); }
-    setTimeout(() => show(i), firstTime && !still() ? 800 : 0);
+    busy = true;
+    await queue;
+    if (!state.opened.includes(i)) { state.opened.push(i); save(); }
+    openDoor = i; draw();
+    if (!still()) await hit("Kyle");
+    busy = false; show(i);
   }
 
   const sheet = $("#sheet");
@@ -139,10 +146,11 @@
       box.addEventListener("change", () => {
         state.done = box.checked ? [...state.done, t.id] : state.done.filter((x) => x !== t.id);
         li.classList.toggle("done", box.checked); save(); draw();
+        ticked = box.checked;
         if (!box.checked) return;
         const left = d.tasks.filter((x) => !isDone(x.id)).length;
         $("#say").textContent = left ? `Done: ${t.title}. ${left} left behind this door.` : `${d.name} is finished.`;
-        setTimeout(() => { sheet.close(); rally(t.id); }, still() ? 0 : 450);
+        setTimeout(() => { if (!isDone(t.id)) return; sheet.close(); rally(t.id); }, still() ? 0 : 450);
       });
       const label = el("label", "", t.title); label.htmlFor = box.id;
       const whose = { Maria: "For Maria", Kyle: "For Kyle", Together: "Do this together" }[t.who];
@@ -160,6 +168,12 @@
     sheet.showModal(); sheet.scrollTop = 0; $("#sheet-title").focus();
   }
   $("#close").addEventListener("click", () => sheet.close());
+  sheet.addEventListener("close", () => {
+    openDoor = -1; draw();
+    // A finished task plays its own shot, so there is no return on top of it
+    if (!ticked && !still()) queue = queue.then(() => hit("Maria"));
+    ticked = false;
+  });
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 
   function party() {
