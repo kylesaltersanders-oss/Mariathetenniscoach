@@ -11,7 +11,7 @@ window.PLAYERS = {
 
 window.DOORS = [
   {
-    opens: "2026-12-21",
+    opens: "2026-12-20",
     name: "Before New Year",
     intro: "Five things to finish by 31 December. After that, you're ready to apply for your first coaching course.",
     tasks: [
