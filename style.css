@@ -25,15 +25,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .inside,.leaf{position:absolute;inset:0;padding:clamp(.5rem,1.1vw,1rem);display:flex;flex-direction:column;justify-content:space-between}
 .inside{background:url(img/clay.jpg) center/350px;box-shadow:inset 0 0 0 2px #3a1c10,inset 9px 11px 16px #1d0d07cc;visibility:hidden;text-shadow:0 1px 3px #3a1c10}
 .inside b{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.2;padding:.35rem 0 0 .35rem}
-.leaf{background-repeat:no-repeat;background-image:var(--pic);background-size:calc(100%/var(--w)) calc(100%/var(--h));background-position:calc(var(--l)/(1 - var(--w))*100%) calc(var(--t)/(1 - var(--h))*100%);transform-origin:left;transition:transform .8s cubic-bezier(.5,0,.2,1),visibility 0s .8s}
+.leaf{background-repeat:no-repeat;background-image:var(--pic);background-size:calc(100%/var(--w)) calc(100%/var(--h));background-position:calc(var(--l)/(1 - var(--w))*100%) calc(var(--t)/(1 - var(--h))*100%);transform-origin:left;transition:transform .8s cubic-bezier(.5,0,.2,1),visibility 0s}
 .num{font-size:clamp(2.25rem,5vw,4.5rem);color:#eef1ee;opacity:.9}
 .when{font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.25;text-shadow:0 1px 3px #12203acc}
-.open .leaf{transform:rotateY(-100deg);visibility:hidden}
-.open .inside,.ready .inside{visibility:visible}
+.open .leaf{transform:rotateY(-100deg);visibility:hidden;transition-delay:0s,.8s}
+.inside{transition:visibility 0s .8s}
+.open .inside,.ready .inside,.seen .inside{visibility:visible;transition-delay:0s}
+.foot{display:grid;gap:.35rem;justify-items:start}
+.leaf .balls{display:none;padding:0}
+.seen .leaf .balls{display:flex}
+.seen .when{font-weight:700}
 .ready .when{align-self:flex-start;background:var(--ball);color:var(--deep);text-shadow:none;font-weight:700;padding:.3rem .8rem;border-radius:2rem}
 .ready .leaf{transform:rotateY(-9deg);box-shadow:6px 0 14px #0007}
 .ready:hover .leaf{transform:rotateY(-22deg)}
-.open.ready:hover .leaf{transform:rotateY(-100deg)}
+.seen:not(.open):hover .leaf{transform:rotateY(-9deg)}
 .balls{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 0 .35rem .35rem}
 .ball{width:1.35rem;height:1.35rem;border-radius:50%;border:2px solid #ffffffb8;flex:none;display:block}
 .felt,.ball.in,.fly i,.drop{border:0;border-radius:50%;background:radial-gradient(circle at -30% 50%,transparent 56%,#f5f6e4 58% 66%,transparent 68%),radial-gradient(circle at 36% 30%,#e9f27c,#c6d63c 55%,#8d9a1f)}
