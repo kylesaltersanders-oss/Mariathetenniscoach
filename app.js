@@ -198,4 +198,8 @@
   addEventListener("hashchange", refresh);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
   refresh();
+
+  // A link ending in ?door=1 opens that door by itself, if its date has come
+  const asked = Number(new URLSearchParams(location.search).get("door"));
+  if (DOORS[asked - 1] && unlocked(DOORS[asked - 1])) setTimeout(() => press(asked - 1), 1200);
 })();
