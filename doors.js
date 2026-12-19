@@ -3,6 +3,12 @@
 // who:    "Maria", "Kyle" or "Together"
 // Keep each task id the same once Maria has started, or its tick is lost.
 // This repo is public: no check numbers, phone numbers or ID details in here.
+// How the two cartoons look. hairStyle is "ponytail" or "short".
+window.PLAYERS = {
+  Maria: { hairStyle: "ponytail", hair: "#4a2c20", skin: "#e3ab87", eyes: "#5a3a22", cap: "#f4f3ee", top: "#c4473a", bottom: "#f4f3ee", racquet: "#e9e6da" },
+  Kyle: { hairStyle: "short", hair: "#5b4030", skin: "#e8b594", eyes: "#4a6f86", cap: "#22324a", top: "#f4f3ee", bottom: "#22324a", racquet: "#c4473a" }
+};
+
 window.DOORS = [
   {
     opens: "2026-12-21",
