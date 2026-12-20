@@ -210,10 +210,17 @@
     if (!still()) inFlight.add(id);
     draw();
     if (!still()) { await hit("Maria"); inFlight.delete(id); piles(); act("Maria", "cheer", 1000); await wait(350); }
-    $("#news-title").textContent = news.title; $("#news-text").textContent = news.text; $("#news-go").textContent = news.button;
-    newsBox.showModal(); if (!still()) sky.start();
+    $("#news-title").textContent = news.title; 
+    const lines = news.lines.map((s) => el("li", "", s)), timers = [];
+    $("#news-lines").replaceChildren(...lines);
+    $("#news-go").textContent = news.button;
+    newsBox.showModal();
+    if (!still()) {
+      sky.start();
+      lines.forEach((li, n) => { li.classList.add("soon"); timers.push(setTimeout(() => { li.classList.remove("soon"); sky.salute(); }, 1300 + n * 1900)); });
+    }
     newsBox.addEventListener("close", () => {
-      sky.stop(); busy = false; show(i);
+      timers.forEach(clearTimeout); sky.stop(); busy = false; show(i);
       const li = $("#t-" + id).closest("li"); li.classList.add("fresh"); li.scrollIntoView({ block: "center" }); $("#t-" + id).focus({ preventScroll: true });
     }, { once: true });
   }

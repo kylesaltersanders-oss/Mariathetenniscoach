@@ -47,6 +47,7 @@ window.Fireworks = (canvas) => {
       let n = 0; timer = setInterval(() => { launch(); if (Math.random() < 0.5) launch(); if (++n > 22) clearInterval(timer); }, 650);
     },
     stop() { clearInterval(timer); cancelAnimationFrame(raf); raf = 0; rockets = []; sparks = []; removeEventListener("resize", size); g.clearRect(0, 0, W, H); },
+    salute() { [0.12, 0.5, 0.88].forEach((f) => launch(W * f, H * rnd(0.08, 0.2), true)); },
     tap(x, y) { wake(); launch(x, Math.max(60, y), true); }
   };
 };

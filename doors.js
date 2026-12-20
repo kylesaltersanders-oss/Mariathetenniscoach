@@ -14,7 +14,11 @@ window.NEWS = {
   luke: {
     task: "luke",
     title: "Luke said yes!",
-    text: "He's going to be your mentor, and you'll shadow him in the new year.",
+    lines: [
+      "He's agreed to be your mentor, and you'll shadow him in the new year.",
+      "It's confirmed: he's a Level 2 coach, so he can supervise your Level 1 hours.",
+      "And he's the best coach at Heffron Tennis. How cool is that?"
+    ],
     button: "Show me in door 1"
   }
 };
@@ -45,7 +49,7 @@ window.DOORS = [
       },
       {
         id: "luke", who: "Kyle", title: "Get Luke on board", tag: "Kyle's job",
-        doneText: "Luke said yes. He's going to be your mentor, and you'll shadow him in the new year.",
+        doneText: "Luke said yes. The best coach at Heffron Tennis is your mentor, and you'll shadow him in the new year. He's confirmed as Level 2, so he can supervise your Level 1 hours.",
         text: "Level 1 needs a supervising coach who is at least Level 2, and five hours of coaching a week.",
         steps: ["Ask Luke whether he's a Level 2 (Club Professional) coach.", "Ask whether he'd supervise Maria.", "Ask whether she can help at his sessions, and from when."],
         links: []
@@ -76,7 +80,7 @@ window.DOORS = [
     name: "On court with Luke",
     intro: "Get comfortable running a session before the course weekend.",
     tasks: [
-      { id: "assist", who: "Maria", title: "Shadow Luke at your first session", tag: "", text: "Luke has said yes to being your mentor.", steps: ["Agree a regular time with Luke.", "Keep a note of your hours. Level 1 asks for five a week."], links: [] }
+      { id: "assist", who: "Maria", title: "Shadow Luke at your first session", tag: "", text: "You'll shadow him and do a bit of coaching as you go.", steps: ["Agree a regular time with Luke.", "Keep a note of the hours you coach. Level 1 asks for five a week."], links: [] }
     ]
   },
   {
