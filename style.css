@@ -85,6 +85,21 @@ dialog::backdrop{background:#0f1c16a8}
 .drop{position:fixed;top:-3rem;width:1.8rem;height:1.8rem;z-index:9;pointer-events:none;animation:drop 1.8s cubic-bezier(.4,0,1,1) forwards}
 @keyframes drop{to{transform:translateY(110vh)}}
 
+#news{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#081020d1;color:#fff;overflow:hidden}
+#news[open]{display:grid;place-items:center;animation:dusk .5s}
+#news canvas{position:absolute;inset:0;width:100%;height:100%}
+#news div{position:relative;text-align:center;padding:1.5rem;max-width:44rem;margin-top:12vh}
+#news h2{font-size:clamp(3rem,11vw,6rem);text-shadow:0 4px 24px #081020}
+#news ul{list-style:none;margin:1.2rem auto 1.6rem;padding:0;max-width:33rem;display:grid;gap:.8rem;font-size:1.25rem;line-height:1.35;font-weight:600;text-align:left;text-shadow:0 1px 8px #081020}
+#news li{display:grid;grid-template-columns:1.5rem 1fr;gap:.8rem;transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+#news li::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;margin-top:.1rem;background:radial-gradient(circle at -30% 50%,transparent 56%,#f5f6e4 58% 66%,transparent 68%),radial-gradient(circle at 36% 30%,#e9f27c,#c6d63c 55%,#8d9a1f)}
+#news li.soon{opacity:0;transform:scale(.8)}
+#news #news-tip{text-shadow:0 1px 8px #081020;font-size:1rem;margin:1.1rem 0 0}
+#news-go{background:var(--ball);color:var(--deep);border:0;border-radius:2rem;padding:.8rem 1.6rem;font-weight:700;font-size:1.15rem}
+#news #news-go:focus-visible{outline-color:#fff}
+#tasks li.fresh{box-shadow:inset 8px 0 0 var(--clay)}
+@keyframes dusk{from{opacity:0}}
+
 @media(max-width:47.99rem){
   #court{aspect-ratio:14/32.8;background-image:url(img/court-tall.jpg);--pic:url(img/court-tall.jpg);margin:0}
   .door{left:calc(var(--t)*100%);top:calc(var(--l)*100%);width:calc(var(--h)*100%);height:calc(var(--w)*100%)}
@@ -96,4 +111,4 @@ dialog::backdrop{background:#0f1c16a8}
   .pile{left:calc(100% + .1rem);right:auto;top:calc(45% + 1.7rem);width:6.5rem;justify-content:flex-start}
   .Kyle .pile{left:auto;right:calc(100% + .1rem);justify-content:flex-end}
 }
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#news-tip{display:none}*,*::after{animation:none!important;transition:none!important}}
