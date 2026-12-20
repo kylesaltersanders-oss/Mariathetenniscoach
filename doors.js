@@ -9,6 +9,16 @@ window.PLAYERS = {
   Kyle: { hairStyle: "short", hair: "#5b4030", skin: "#e8b594", eyes: "#4a6f86", cap: "#22324a", top: "#f4f3ee", bottom: "#22324a", racquet: "#c4473a" }
 };
 
+// Big news. A link ending in ?news=luke opens the door, ticks off the task and sets off fireworks.
+window.NEWS = {
+  luke: {
+    task: "luke",
+    title: "Luke said yes!",
+    text: "He's going to be your mentor, and you'll shadow him in the new year.",
+    button: "Show me in door 1"
+  }
+};
+
 window.DOORS = [
   {
     opens: "2026-12-20",
@@ -35,6 +45,7 @@ window.DOORS = [
       },
       {
         id: "luke", who: "Kyle", title: "Get Luke on board", tag: "Kyle's job",
+        doneText: "Luke said yes. He's going to be your mentor, and you'll shadow him in the new year.",
         text: "Level 1 needs a supervising coach who is at least Level 2, and five hours of coaching a week.",
         steps: ["Ask Luke whether he's a Level 2 (Club Professional) coach.", "Ask whether he'd supervise Maria.", "Ask whether she can help at his sessions, and from when."],
         links: []
@@ -65,7 +76,7 @@ window.DOORS = [
     name: "On court with Luke",
     intro: "Get comfortable running a session before the course weekend.",
     tasks: [
-      { id: "assist", who: "Maria", title: "Help at your first session", tag: "", text: "Depends on what Luke says in December.", steps: ["Agree a regular time with Luke.", "Keep a note of your hours. Level 1 asks for five a week."], links: [] }
+      { id: "assist", who: "Maria", title: "Shadow Luke at your first session", tag: "", text: "Luke has said yes to being your mentor.", steps: ["Agree a regular time with Luke.", "Keep a note of your hours. Level 1 asks for five a week."], links: [] }
     ]
   },
   {

@@ -155,8 +155,8 @@
       const label = el("label", "", t.title); label.htmlFor = box.id;
       const whose = { Maria: "For Maria", Kyle: "For Kyle", Together: "Do this together" }[t.who];
       const extra = t.tag && t.who === "Maria" ? `. ${t.tag}` : "";
-      body.append(label, el("p", "who", whose + extra), el("p", "", t.text));
-      if (t.steps.length) { const ol = el("ol"); ol.append(...t.steps.map((s) => el("li", "", s))); body.append(ol); }
+      body.append(label, el("p", "who", whose + extra), el("p", "", isDone(t.id) && t.doneText ? t.doneText : t.text));
+      if (t.steps.length && !(isDone(t.id) && t.doneText)) { const ol = el("ol"); ol.append(...t.steps.map((s) => el("li", "", s))); body.append(ol); }
       if (t.links.length) {
         const p = el("p", "links");
         p.append(...t.links.map(([text, href]) => { const a = el("a", "", text); a.href = href; if (!href.startsWith("mailto")) { a.target = "_blank"; a.rel = "noopener"; } return a; }));
@@ -198,6 +198,29 @@
   addEventListener("hashchange", refresh);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
   refresh();
+
+  // Big news: the door opens, Kyle's shot lands with Maria, then the fireworks start
+  const newsBox = $("#news"), sky = window.Fireworks(newsBox.querySelector("canvas"));
+  async function announce(news) {
+    const i = DOORS.findIndex((d) => d.tasks.some((t) => t.id === news.task)), id = news.task;
+    busy = true;
+    if (!isDone(id)) state.done.push(id);
+    if (!state.opened.includes(i)) state.opened.push(i);
+    save(); openDoor = i;
+    if (!still()) inFlight.add(id);
+    draw();
+    if (!still()) { await hit("Maria"); inFlight.delete(id); piles(); act("Maria", "cheer", 1000); await wait(350); }
+    $("#news-title").textContent = news.title; $("#news-text").textContent = news.text; $("#news-go").textContent = news.button;
+    newsBox.showModal(); if (!still()) sky.start();
+    newsBox.addEventListener("close", () => {
+      sky.stop(); busy = false; show(i);
+      const li = $("#t-" + id).closest("li"); li.classList.add("fresh"); li.scrollIntoView({ block: "center" }); $("#t-" + id).focus({ preventScroll: true });
+    }, { once: true });
+  }
+  $("#news-go").addEventListener("click", () => newsBox.close());
+  newsBox.addEventListener("click", (e) => { if (e.target.id !== "news-go" && !still()) sky.tap(e.clientX, e.clientY); });
+  const news = (window.NEWS || {})[new URLSearchParams(location.search).get("news")];
+  if (news) setTimeout(() => announce(news), 1200);
 
   // A link ending in ?door=1 opens that door by itself, if its date has come
   const asked = Number(new URLSearchParams(location.search).get("door"));
